@@ -17,3 +17,7 @@
     public static int wtf(...);
     public static int println(...);
 }
+
+# ONNX Runtime JNI looks up ai.onnxruntime.* classes (e.g. OnnxJavaType) by name.
+-keep class ai.onnxruntime.** { *; }
+-dontwarn ai.onnxruntime.**

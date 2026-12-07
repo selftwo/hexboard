@@ -352,7 +352,7 @@ internal class MicCapture(
                     "" -> complete(ticket, "No speech heard")
                     else -> complete(ticket, dictationNote(note, heard.note), text, heard.text, options)
                 }
-            } catch (_: UnsatisfiedLinkError) {
+            } catch (_: LinkageError) {
                 complete(ticket, "Speech model unavailable", failed = true)
             } catch (_: Exception) {
                 complete(ticket, "Couldn’t transcribe. Try again.", failed = true)
